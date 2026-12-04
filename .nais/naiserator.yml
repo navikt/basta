@@ -97,6 +97,9 @@ spec:
       destinations:
         - id: loki
         - id: elastic
+    autoInstrumentation:
+      enabled: true
+      runtime: java
   vault:
     enabled: true
     paths:
