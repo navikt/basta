@@ -233,15 +233,14 @@ public class RestClient {
      */
     public Optional<String> createFasitResource(String url, String payload, String onBehalfOfUser, String comment) {
         try {
-            log.debug("POST {} as {}, payload: {} with user {}", url, onBehalfOfUser, payload, username);
-            log.info("Creating fasit resource with payload: {} to url: {} onBehalfOf: {}", payload, url, onBehalfOfUser);
+            log.info("Creating fasit resource at url: {} onBehalfOf: {} with user {}", url, onBehalfOfUser, username);
             HttpHeaders headers = createHeaders(onBehalfOfUser, comment);
             HttpEntity<String> entity = new HttpEntity<>(payload, headers);
             ResponseEntity<String> response = restTemplate.exchange(url, HttpMethod.POST, entity, String.class);
             checkResponseAndThrowException(response, url);
             return getIdFromLocationHeader(response);
         } catch (Exception e) {
-            throw new RuntimeException("Error trying to POST payload " + payload + " to url " + url, e);
+            throw new RuntimeException("Error trying to POST to url " + url, e);
         }
     }
     
@@ -258,20 +257,20 @@ public class RestClient {
 
     public ResponseEntity<String> post(String url, String payload) {
         try {
-            log.debug("POST {}, payload: {} with user {}", url, payload, username);
+            log.debug("POST {} with user {}", url, username);
             HttpHeaders headers = createHeaders();
             HttpEntity<String> entity = new HttpEntity<>(payload, headers);
             ResponseEntity<String> response = restTemplate.exchange(url, HttpMethod.POST, entity, String.class);
             checkResponseAndThrowException(response, url);
             return response;
         } catch (Exception e) {
-            throw new RuntimeException("Error trying to POST payload " + payload + " to url " + url, e);
+            throw new RuntimeException("Error trying to POST to url " + url, e);
         }
     }
 
     public ResourcePayload updateFasitResourceAndReturnResourcePayload(String url, String payload, String onBehalfOfUser, String comment) {
         try {
-            log.debug("PUT {}, payload: {}", url, payload);
+            log.debug("PUT {}", url);
             HttpHeaders headers = createHeaders(onBehalfOfUser, comment);
             HttpEntity<String> entity = new HttpEntity<>(payload, headers);
             ResponseEntity<ResourcePayload> response = restTemplate.exchange(url, HttpMethod.PUT, entity, ResourcePayload.class);
@@ -284,7 +283,7 @@ public class RestClient {
     
     public Optional<String> updateFasitResource(String url, String payload, String onBehalfOfUser, String comment) {
         try {
-            log.info("PUT {}, payload: {}", url, payload);
+            log.info("PUT {}", url);
             HttpHeaders headers = createHeaders(onBehalfOfUser, comment);
             HttpEntity<String> entity = new HttpEntity<>(payload, headers);
             ResponseEntity<String> response = restTemplate.exchange(url, HttpMethod.PUT, entity, String.class);
@@ -297,7 +296,7 @@ public class RestClient {
 
     public ResponseEntity<String> put(String url, String payload) {
         try {
-            log.debug("PUT {}, payload: {}", url, payload);
+            log.debug("PUT {}", url);
             HttpHeaders headers = createHeaders();
             HttpEntity<String> entity = new HttpEntity<>(payload, headers);
             ResponseEntity<String> response = restTemplate.exchange(url, HttpMethod.PUT, entity, String.class);
@@ -310,7 +309,7 @@ public class RestClient {
 
     public void patch(String url, String payload) {
         try {
-            log.debug("PATCH {}, payload: {}", url, payload);
+            log.debug("PATCH {}", url);
             HttpHeaders headers = createHeaders();
             HttpEntity<String> entity = new HttpEntity<>(payload, headers);
             ResponseEntity<String> response = restTemplate.exchange(url, HttpMethod.PATCH, entity, String.class);

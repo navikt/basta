@@ -111,7 +111,7 @@ public class FasitUpdateService extends RestClient {
     			secrets,
     			null, null, null, null, false);
     	
-    	log.info("Creating WAS Deployment Manager resource using v2 api {} ", toJson(resourcePayload), fasitBaseURL + "/api/v2/resources");
+    	log.info("Creating WAS Deployment Manager resource {} using v2 api {}", resourceName, fasitBaseURL + "/api/v2/resources");
     	createFasitResource(
 				fasitBaseURL + "/api/v2/resources",
 				toJson(resourcePayload),
