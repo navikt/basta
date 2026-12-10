@@ -35,7 +35,7 @@ public class SecretPayload {
             this.value = value;
             this.vaultpath = vaultpath;
         } else {
-        	log.error("Invalid SecretPayload creation: value='{}', vaultpath='{}'", value, vaultpath);
+        	log.error("Invalid SecretPayload creation: valueSet={}, vaultpath='{}'", value != null, vaultpath);
             throw new IllegalArgumentException("Either value or vaultpath must be set (but not both).");
         }
     }
